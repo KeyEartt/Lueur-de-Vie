@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lueur de Vie Aesthetic Clinic | Quezon City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #2A9BAD;
+  --teal-dark: #1E7A8A;
+  --teal-light: #4BBDCF;
+  --teal-pale: #E8F7FA;
+  --gold: #C9A84C;
+  --gold-light: #E2C97A;
+  --gold-pale: #FBF6E9;
+  --white: #FFFFFF;
+  --off-white: #F8F5F0;
+  --charcoal: #1C1C1C;
+  --mid-gray: #6B6B6B;
+  --light-gray: #E8E5E0;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Jost', sans-serif;
+  --radius: 4px;
+  --radius-lg: 12px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-hover: 0 12px 40px rgba(0,0,0,0.14);
+  --transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  background: var(--white);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ─── NAVBAR ─── */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 72px;
+  transition: var(--transition);
+}
+.navbar.scrolled {
+  height: 60px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.nav-logo img {
+  height: 44px;
+  width: 44px;
+  object-fit: contain;
+}
+.nav-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.nav-logo-text span:first-child {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+  letter-spacing: 0.08em;
+}
+.nav-logo-text span:last-child {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  position: relative;
+  transition: color 0.2s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--teal); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: var(--teal);
+  color: var(--white) !important;
+  padding: 10px 24px;
+  border-radius: 2px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+  border: 1px solid var(--teal);
+}
+.nav-cta:hover {
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+  transform: translateY(-1px);
+}
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+  z-index: 1100;
+}
+.hamburger span {
+  display: block;
+  width: 26px; height: 2px;
+  background: var(--charcoal);
+  transition: var(--transition);
+  border-radius: 2px;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ─── MOBILE MENU ─── */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--teal-dark);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.mobile-menu.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+.mobile-menu a:hover { color: var(--gold-light); }
+.mobile-menu .mobile-book-btn {
+  margin-top: 16px;
+  background: var(--gold);
+  color: var(--charcoal);
+  padding: 16px 48px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: var(--transition);
+}
+.mobile-menu .mobile-book-btn:hover { background: var(--gold-light); color: var(--charcoal); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 72px;
+  background: var(--off-white);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(42,155,173,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px 80px 72px;
+  position: relative;
+  z-index: 2;
+}
+.hero-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 40px; height: 1px;
+  background: var(--gold);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--charcoal);
+  margin-bottom: 24px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--teal);
+}
+.hero-sub {
+  font-size: 1rem;
+  color: var(--mid-gray);
+  max-width: 440px;
+  margin-bottom: 40px;
+  font-weight: 300;
+  line-height: 1.8;
+}
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  background: var(--teal);
+  color: var(--white);
+  padding: 14px 36px;
+  border-radius: 2px;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: var(--transition);
+  border: 1px solid var(--teal);
+}
+.btn-primary:hover {
+  background: var(--teal-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(42,155,173,0.3);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--teal);
+  padding: 14px 36px;
+  border-radius: 2px;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: var(--transition);
+  border: 1px solid var(--teal);
+}
+.btn-outline:hover {
+  background: var(--teal);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--light-gray);
+}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 500;
+  color: var(--teal);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 0.7rem;
+  color: var(--mid-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+.hero-image {
+  position: relative;
+  overflow: hidden;
+}
+.hero-image img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.hero-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(42,155,173,0.12) 0%, transparent 60%);
+}
+.hero-badge {
+  position: absolute;
+  bottom: 48px; left: -20px;
+  background: var(--white);
+  border-radius: 8px;
+  padding: 16px 24px;
+  box-shadow: var(--shadow-hover);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-left: 4px solid var(--gold);
+}
+.hero-badge-icon {
+  width: 36px; height: 36px;
+  background: var(--gold-pale);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-badge-icon svg { width: 18px; height: 18px; }
+.hero-badge-text span { display: block; }
+.hero-badge-text span:first-child {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  line-height: 1;
+}
+.hero-badge-text span:last-child {
+  font-size: 0.65rem;
+  color: var(--mid-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ─── TRUST BAR ─── */
+.trust-bar {
+  background: var(--teal-dark);
+  padding: 24px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.85);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.trust-item svg { width: 20px; height: 20px; opacity: 0.8; }
+.trust-divider {
+  width: 1px; height: 24px;
+  background: rgba(255,255,255,0.2);
+}
+
+/* ─── SECTION COMMONS ─── */
+.section { padding: 100px 0; }
+.section-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  max-width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--charcoal);
+  margin-bottom: 16px;
+}
+.section-title em { font-style: italic; color: var(--teal); }
+.section-sub {
+  font-size: 0.95rem;
+  color: var(--mid-gray);
+  max-width: 520px;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+/* ─── SERVICES ─── */
+.services-section { background: var(--white); }
+.services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.services-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--off-white);
+  padding: 4px;
+  border-radius: 4px;
+}
+.tab-btn {
+  padding: 8px 20px;
+  border: none;
+  background: none;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--mid-gray);
+  transition: var(--transition);
+}
+.tab-btn.active {
+  background: var(--teal);
+  color: var(--white);
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.service-card {
+  background: var(--off-white);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  border: 1px solid var(--light-gray);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(42,155,173,0.2);
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-icon {
+  width: 52px; height: 52px;
+  background: var(--teal-pale);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.service-icon svg { width: 26px; height: 26px; color: var(--teal); }
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: var(--charcoal);
+}
+.service-card p {
+  font-size: 0.85rem;
+  color: var(--mid-gray);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.service-price {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--teal);
+  margin-bottom: 16px;
+}
+.service-price span {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 400;
+  color: var(--mid-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.service-link {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--teal);
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.2s;
+}
+.service-link:hover { gap: 12px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ─── WHY US ─── */
+.why-section { background: var(--off-white); }
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.why-image-wrap {
+  position: relative;
+}
+.why-image-wrap img {
+  width: 100%; height: 520px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  display: block;
+}
+.why-stat-badge {
+  position: absolute;
+  bottom: -24px; right: -24px;
+  background: var(--teal);
+  color: var(--white);
+  padding: 24px 28px;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(42,155,173,0.4);
+  text-align: center;
+  min-width: 140px;
+}
+.why-stat-badge .num {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.why-stat-badge .lbl {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+.why-features { display: flex; flex-direction: column; gap: 28px; }
+.why-feature {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.why-feature-icon {
+  width: 44px; height: 44px;
+  min-width: 44px;
+  background: var(--teal-pale);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.why-feature-icon svg { width: 22px; height: 22px; color: var(--teal); }
+.why-feature h4 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.why-feature p { font-size: 0.85rem; color: var(--mid-gray); line-height: 1.7; }
+
+/* ─── DOCTORS ─── */
+.doctors-section { background: var(--white); }
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 60px;
+}
+.doctor-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--light-gray);
+  transition: var(--transition);
+}
+.doctor-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+.doctor-photo {
+  width: 100%; height: 300px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+.doctor-info {
+  padding: 24px;
+  background: var(--white);
+}
+.doctor-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.doctor-specialty {
+  font-size: 0.72rem;
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.doctor-schedule {
+  font-size: 0.8rem;
+  color: var(--mid-gray);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.doctor-schedule svg { width: 14px; height: 14px; }
+
+/* ─── TESTIMONIALS ─── */
+.testimonials-section { background: var(--teal-dark); }
+.testimonials-section .section-title { color: var(--white); }
+.testimonials-section .section-label { color: var(--gold-light); }
+.testimonials-section .section-label::after { background: var(--gold-light); }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+}
+.testimonial-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+.testimonial-card:hover {
+  background: rgba(255,255,255,0.14);
+  transform: translateY(-4px);
+}
+.stars { display: flex; gap: 4px; margin-bottom: 20px; }
+.stars svg { width: 16px; height: 16px; fill: var(--gold); color: var(--gold); }
+.testimonial-quote {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255,255,255,0.92);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.testimonial-reviewer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 20px;
+}
+.reviewer-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+}
+.reviewer-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--white);
+}
+.reviewer-context {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.55);
+  margin-top: 2px;
+}
+
+/* ─── LOCATION ─── */
+.location-section { background: var(--off-white); }
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-top: 60px;
+  align-items: start;
+}
+.location-details { display: flex; flex-direction: column; gap: 32px; }
+.location-branch {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid var(--light-gray);
+}
+.location-branch h4 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: var(--teal-dark);
+}
+.location-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  color: var(--mid-gray);
+}
+.location-item svg { width: 16px; height: 16px; min-width: 16px; color: var(--teal); margin-top: 2px; }
+.hours-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.82rem; }
+.hours-table td { padding: 6px 0; color: var(--mid-gray); }
+.hours-table td:last-child { text-align: right; font-weight: 500; color: var(--charcoal); }
+.hours-table tr.today td { color: var(--teal); font-weight: 600; }
+.hmo-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.hmo-tag {
+  background: var(--teal-pale);
+  color: var(--teal-dark);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.location-map-wrap { display: flex; flex-direction: column; gap: 20px; }
+.location-map {
+  width: 100%; height: 360px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--light-gray);
+}
+.location-map iframe { width: 100%; height: 100%; border: none; display: block; }
+.map-open-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--teal);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: gap 0.2s;
+}
+.map-open-link:hover { gap: 14px; }
+.contact-channels { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+.contact-channel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--white);
+  border-radius: 8px;
+  border: 1px solid var(--light-gray);
+  text-decoration: none;
+  color: var(--charcoal);
+  font-size: 0.85rem;
+  transition: var(--transition);
+}
+.contact-channel:hover { border-color: var(--teal); color: var(--teal); transform: translateX(4px); }
+.contact-channel svg { width: 18px; height: 18px; color: var(--teal); }
+
+/* ─── BOOKING ─── */
+.booking-section { background: var(--white); }
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  margin-top: 60px;
+  align-items: start;
+}
+.booking-intro p { font-size: 0.9rem; color: var(--mid-gray); line-height: 1.8; margin-bottom: 32px; }
+.booking-form-wrap {
+  background: var(--off-white);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  border: 1px solid var(--light-gray);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.form-group label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px 16px;
+  border: 1px solid var(--light-gray);
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--charcoal);
+  background: var(--white);
+  transition: border-color 0.2s;
+  outline: none;
+  width: 100%;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--teal); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-submit {
+  width: 100%;
+  background: var(--teal);
+  color: var(--white);
+  border: none;
+  padding: 16px;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 8px;
+}
+.form-submit:hover {
+  background: var(--teal-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(42,155,173,0.3);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--charcoal);
+  color: rgba(255,255,255,0.7);
+  padding: 64px 0 32px;
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 48px;
+  margin-bottom: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.footer-brand p {
+  font-size: 0.82rem;
+  line-height: 1.8;
+  margin: 16px 0 24px;
+  color: rgba(255,255,255,0.55);
+}
+.footer-logo-text span:first-child { color: var(--teal-light); }
+.footer-logo-text span:last-child { color: var(--gold-light); }
+.social-links { display: flex; gap: 12px; }
+.social-link {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  text-decoration: none;
+}
+.social-link:hover { background: var(--teal); }
+.social-link svg { width: 16px; height: 16px; color: var(--white); }
+.footer-col h5 {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul a {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-col ul a:hover { color: var(--gold-light); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ─── MOBILE STICKY CTA ─── */
+.mobile-sticky-cta {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 900;
+  background: var(--teal);
+  padding: 14px 24px;
+}
+.mobile-sticky-cta a {
+  display: block;
+  text-align: center;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed;
+  bottom: 80px; right: 24px;
+  background: var(--charcoal);
+  color: var(--white);
+  padding: 14px 24px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  z-index: 2000;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: var(--transition);
+  pointer-events: none;
+  border-left: 4px solid var(--teal);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.error { border-left-color: #e05252; }
+
+/* ─── REVEAL ANIMATIONS ─── */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: 1fr; }
+  .why-image-wrap { max-height: 400px; }
+  .why-image-wrap img { height: 400px; }
+  .doctors-grid { grid-template-columns: repeat(2, 1fr); }
+  .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (max-width: 768px) {
+  body { padding-bottom: 60px; }
+  .navbar { padding: 0 20px; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu { display: flex; }
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-image { height: 340px; }
+  .hero-content { padding: 48px 20px; }
+  .hero-stats { gap: 20px; }
+  .hero-badge { display: none; }
+  .section-inner { padding: 0 20px; }
+  .trust-bar { padding: 20px; gap: 20px; }
+  .trust-divider { display: none; }
+  .services-grid { grid-template-columns: 1fr; }
+  .services-header { flex-direction: column; align-items: flex-start; }
+  .doctors-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .location-grid { grid-template-columns: 1fr; }
+  .booking-grid { grid-template-columns: 1fr; gap: 32px; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 24px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  .mobile-sticky-cta { display: block; }
+  .why-stat-badge { right: 0; bottom: -20px; }
+  .navbar { height: 60px; }
+  .hero { padding-top: 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<!-- EDIT: Update logo src, clinic name, and nav links as needed -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="#home" class="nav-logo" aria-label="Lueur de Vie Aesthetic Clinic home">
+    <svg width="44" height="44" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="200" height="200" rx="8" fill="#2A9BAD"/>
+      <!-- LDV monogram simplified -->
+      <text x="100" y="110" font-family="Georgia,serif" font-size="100" font-weight="700" fill="#C9A84C" text-anchor="middle" dominant-baseline="middle">LV</text>
+    </svg>
+    <div class="nav-logo-text">
+      <span>Lueur de Vie</span>
+      <span>Aesthetic Clinic</span>
+    </div>
+  </a>
+  <ul class="nav-links" aria-label="Navigation links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">Why Us</a></li>
+    <li><a href="#doctors">Doctors</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#book" class="nav-cta" aria-label="Book an appointment">Book Appointment</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ─── MOBILE MENU ─── -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+  <a href="#services" class="mobile-nav-link">Services</a>
+  <a href="#about" class="mobile-nav-link">Why Us</a>
+  <a href="#doctors" class="mobile-nav-link">Doctors</a>
+  <a href="#location" class="mobile-nav-link">Location</a>
+  <a href="#book" class="mobile-book-btn" aria-label="Book an appointment">Book Appointment</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<!-- EDIT: Replace hero image URL with actual clinic photo -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Quezon City's Premier Aesthetic Clinic</div>
+    <h1>Reveal Your Most <em>Radiant</em> Self</h1>
+    <p class="hero-sub">Science-backed aesthetic treatments tailored to you — where clinical expertise meets artful care. Trusted by thousands across Metro Manila.</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn-primary" aria-label="Book your appointment">Book Appointment</a>
+      <a href="#services" class="btn-outline" aria-label="View our services">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">5K+</div>
+        <div class="hero-stat-label">Happy Clients</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">8+</div>
+        <div class="hero-stat-label">Years of Excellence</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">2</div>
+        <div class="hero-stat-label">Branch Locations</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80&auto=format" alt="Luxurious beauty clinic interior" loading="eager">
+    <div class="hero-image-overlay"></div>
+    <div class="hero-badge">
+      <div class="hero-badge-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div class="hero-badge-text">
+        <span>4.9 / 5</span>
+        <span>Patient Rating</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TRUST BAR ─── -->
+<div class="trust-bar" aria-label="Certifications and affiliations">
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span>DOH Registered</span>
+  </div>
+  <div class="trust-divider" aria-hidden="true"></div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+    <span>PhilHealth Accredited</span>
+  </div>
+  <div class="trust-divider" aria-hidden="true"></div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <span>HMO Partner</span>
+  </div>
+  <div class="trust-divider" aria-hidden="true"></div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <span>Board-Certified Physicians</span>
+  </div>
+  <div class="trust-divider" aria-hidden="true"></div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+    <span>Award-Winning Results</span>
+  </div>
+</div>
+
+<!-- ─── SERVICES ─── -->
+<section id="services" class="section services-section">
+  <div class="section-inner">
+    <div class="services-header">
+      <div>
+        <div class="section-label">What We Offer</div>
+        <h2 class="section-title">Treatments Crafted<br>for <em>You</em></h2>
+      </div>
+      <div class="services-tabs" role="tablist" aria-label="Service categories">
+        <!-- EDIT: Adjust tab categories and service details to match actual offerings -->
+        <button class="tab-btn active" data-tab="face" role="tab" aria-selected="true">Face</button>
+        <button class="tab-btn" data-tab="body" role="tab" aria-selected="false">Body</button>
+        <button class="tab-btn" data-tab="skin" role="tab" aria-selected="false">Skin</button>
+      </div>
+    </div>
+
+    <!-- Face Tab -->
+    <div class="tab-panel active" id="tab-face" role="tabpanel">
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="5"/><path d="M9 13c-3 1-5 3-5 5h16c0-2-2-4-5-5"/><path d="M12 13v4"/></svg>
+          </div>
+          <h3>Botox & Fillers</h3>
+          <p>Smooth fine lines and restore youthful volume with precision-placed neurotoxin and hyaluronic acid filler treatments.</p>
+          <div class="service-price">₱8,000 <span>/ session</span></div>
+          <a href="#book" class="service-link" aria-label="Book Botox and Fillers">Book now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6 2 3 7 3 12s3 10 9 10 9-5 9-10-3-10-9-10z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>
+          </div>
+          <h3>Facial Contouring</h3>
+          <p>Define your facial structure with non-surgical lifting and sculpting techniques using the latest RF and HIFU technologies.</p>
+          <div class="service-price">₱12,000 <span>/ session</span></div>
+          <a href="#book" class="service-link" aria-label="Book Facial Contouring">Book now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22V12m0 0C12 7 17 4 17 4S12 1 7 4c0 0 5 3 5 8z"/><path d="M12 12C12 7 7 4 7 4s5 3 5 8z"/></svg>
+          </div>
+          <h3>Thread Lift</h3>
+          <p>Achieve a natural, lifted look without surgery. Our PDO thread lift gives immediate results with minimal downtime.</p>
+          <div class="service-price">₱18,000 <span>/ session</span></div>
+          <a href="#book" class="service-link" aria-label="Book Thread Lift">Book now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Body Tab -->
+    <div class="tab-panel" id="tab-body" role="tabpanel">
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M8 12h8M12 8v8"/></svg>
+          </div>
+          <h3>Slimming & Sculpting</h3>
+          <p>Targeted fat reduction and body contouring with non-invasive cryolipolysis and RF slimming technology.</p>
+          <div class="service-price">₱5,000 <span>/ session</span></div>
+          <a href="#book" class="service-link" aria-label="Book Slimming and Sculpting">Book now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          </div>
+          <h3>IV Drip Therapy</h3>
+          <p>Replenish, detoxify, and glow from within with our customized IV vitamin and glutathione drip protocols.</p>
+          <div class="service-price">₱3,500 <span>/ session</span></div>
+          <a href="#book" class="service-link" aria-label="Book IV Drip Therapy">Book now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><circle cx="12" cy="16" r="1" fill="currentColor"/></svg>
+          </div>
+          <h3>Stretch Mark Removal</h3>
+          <p>Reduce the appearance of stretch marks and scars using advanced laser and microneedling combination therapy.</p>
+          <div class="service-price">₱7,000 <span>/ session</span></div>
+          <a href="#book" class="service-link" aria-label="Book Stretch Mark Removal">Book now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skin Tab -->
+    <div class="tab-panel" id="tab-skin" role="tabpanel">
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/><path d="M12 22c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/><path d="M12 13V2"/></svg>
+          </div>
+          <h3>Laser Skin Rejuvenation</h3>
+          <p>Resurface and refresh dull, uneven skin tone with our state-of-the-art fractional CO2 and Nd:YAG laser treatments.</p>
+          <div class="service-price">₱9,000 <span>/ session</span></div>
+          <a href="#book" class="service-link" aria-label="Book Laser Skin Rejuvenation">Book now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9"/><path d="M20 3v6h-6"/></svg>
+          </div>
+          <h3>Chemical Peels</h3>
+          <p>Brighten, exfoliate, and renew skin texture with physician-formulated medical-grade chemical peels for every skin type.</p>
+          <div class="service-price">₱2,800 <span>/ session</span></div>
+          <a href="#book" class="service-link" aria-label="Book Chemical Peels">Book now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+          </div>
+          <h3>HydraFacial</h3>
+          <p>Deep cleanse, extract, and hydrate in one luxurious treatment — clinically proven to improve skin health and radiance instantly.</p>
+          <div class="service-price">₱4,500 <span>/ session</span></div>
+          <a href="#book" class="service-link" aria-label="Book HydraFacial">Book now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY US ─── -->
+<section id="about" class="section why-section">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div class="why-image-wrap reveal">
+        <!-- EDIT: Replace with actual clinic photo -->
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=700&q=80" alt="Modern aesthetic clinic treatment room at Lueur de Vie" loading="lazy">
+        <div class="why-stat-badge" aria-label="5000 plus satisfied clients">
+          <div class="num">5K+</div>
+          <div class="lbl">Satisfied Clients</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Why Choose Us</div>
+        <h2 class="section-title">Care That Goes<br>Beyond <em>Skin Deep</em></h2>
+        <p class="section-sub" style="margin-bottom:40px;">At Lueur de Vie, we believe every patient deserves a personalized experience — from your first consultation to your final result.</p>
+        <div class="why-features">
+          <div class="why-feature reveal">
+            <div class="why-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <h4>Board-Certified Physicians Only</h4>
+              <p>Every treatment is performed by licensed Filipino physicians with specialized training in aesthetic medicine.</p>
+            </div>
+          </div>
+          <div class="why-feature reveal">
+            <div class="why-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h4>FDA-Approved Products</h4>
+              <p>We use only authentic, internationally certified products and technologies that meet the highest safety standards.</p>
+            </div>
+          </div>
+          <div class="why-feature reveal">
+            <div class="why-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div>
+              <h4>Personalized Treatment Plans</h4>
+              <p>Your skin is unique. We craft bespoke protocols based on your skin type, goals, and medical history — never one-size-fits-all.</p>
+            </div>
+          </div>
+          <div class="why-feature reveal">
+            <div class="why-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h4>Convenient Quezon City Locations</h4>
+              <p>Two easily accessible branches in Mindanao Ave and Visayas Ave, serving QC and surrounding Metro Manila areas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DOCTORS ─── -->
+<section id="doctors" class="section doctors-section">
+  <div class="section-inner">
+    <div class="section-label">Our Specialists</div>
+    <h2 class="section-title">Meet the <em>Doctors</em></h2>
+    <p class="section-sub">Our team of licensed physicians combines clinical excellence with an artistic eye for natural, beautiful results.</p>
+    <!-- EDIT: Replace doctor names, specialties, schedules, and photos with actual information -->
+    <div class="doctors-grid">
+      <div class="doctor-card reveal">
+        <img class="doctor-photo" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80" alt="Dr. Anna Santos, Aesthetic Medicine Specialist at Lueur de Vie" loading="lazy">
+        <div class="doctor-info">
+          <h3>Dr. Anna Santos</h3>
+          <div class="doctor-specialty">Aesthetic Medicine Specialist</div>
+          <div class="doctor-schedule">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Mon, Wed, Fri — 10am to 6pm
+          </div>
+        </div>
+      </div>
+      <div class="doctor-card reveal">
+        <img class="doctor-photo" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&q=80" alt="Dr. Marco Reyes, Dermatologist at Lueur de Vie" loading="lazy">
+        <div class="doctor-info">
+          <h3>Dr. Marco Reyes</h3>
+          <div class="doctor-specialty">Dermatologist & Laser Specialist</div>
+          <div class="doctor-schedule">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Tue, Thu, Sat — 11am to 7pm
+          </div>
+        </div>
+      </div>
+      <div class="doctor-card reveal">
+        <img class="doctor-photo" src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=500&q=80" alt="Dr. Bianca Cruz, Anti-Aging Specialist at Lueur de Vie" loading="lazy">
+        <div class="doctor-info">
+          <h3>Dr. Bianca Cruz</h3>
+          <div class="doctor-specialty">Anti-Aging & Regenerative Medicine</div>
+          <div class="doctor-schedule">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Mon–Sat — 9am to 5pm
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section class="section testimonials-section">
+  <div class="section-inner">
+    <div class="section-label">Patient Stories</div>
+    <h2 class="section-title">What Our Clients<br><em>Say</em></h2>
+    <!-- EDIT: Replace with actual patient testimonials -->
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-quote">"After years of trying different clinics, Lueur de Vie finally gave me the results I was looking for. The doctors are so thorough and genuinely caring."</p>
+        <div class="testimonial-reviewer">
+          <img class="reviewer-avatar" src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=80&q=80" alt="Maria L." loading="lazy">
+          <div>
+            <div class="reviewer-name">Maria L.</div>
+            <div class="reviewer-context">Botox & Filler patient — Mindanao Ave branch</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-quote">"The IV drip sessions have completely transformed my energy and skin. The clinic feels so luxurious yet welcoming. I recommend LDV to everyone."</p>
+        <div class="testimonial-reviewer">
+          <img class="reviewer-avatar" src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=80&q=80" alt="Carla M." loading="lazy">
+          <div>
+            <div class="reviewer-name">Carla M.</div>
+            <div class="reviewer-context">IV Drip & Skin patient — Visayas Ave branch</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-quote">"Dr. Reyes is an absolute expert. My laser treatment results exceeded my expectations. The staff are professional, warm, and truly passionate about their work."</p>
+        <div class="testimonial-reviewer">
+          <img class="reviewer-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&q=80" alt="Jasmine T." loading="lazy">
+          <div>
+            <div class="reviewer-name">Jasmine T.</div>
+            <div class="reviewer-context">Laser patient — Mindanao Ave branch</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LOCATION & HOURS ─── -->
+<section id="location" class="section location-section">
+  <div class="section-inner">
+    <div class="section-label">Find Us</div>
+    <h2 class="section-title">Our <em>Locations</em></h2>
+    <div class="location-grid">
+      <div class="location-details">
+        <!-- EDIT: Update addresses, phone, hours, and HMO list -->
+        <div class="location-branch reveal">
+          <h4>Branch 1 — Mindanao Ave</h4>
+          <div class="location-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            3C Mindanao Ave Ext, Quezon City, 1116 Metro Manila
+          </div>
+          <div class="location-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.57 3.42 2 2 0 0 1 3.54 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            0919 069 6079
+          </div>
+          <table class="hours-table" aria-label="Clinic hours">
+            <tbody id="hoursTable1">
+              <tr data-day="1"><td>Monday</td><td>10:00 AM – 7:00 PM</td></tr>
+              <tr data-day="2"><td>Tuesday</td><td>10:00 AM – 7:00 PM</td></tr>
+              <tr data-day="3"><td>Wednesday</td><td>10:00 AM – 7:00 PM</td></tr>
+              <tr data-day="4"><td>Thursday</td><td>10:00 AM – 7:00 PM</td></tr>
+              <tr data-day="5"><td>Friday</td><td>10:00 AM – 7:00 PM</td></tr>
+              <tr data-day="6"><td>Saturday</td><td>10:00 AM – 5:00 PM</td></tr>
+              <tr data-day="0"><td>Sunday</td><td>Closed</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="location-branch reveal">
+          <h4>Branch 2 — Visayas Ave</h4>
+          <div class="location-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            389 Donya Ignacia Bldg, Visayas Avenue, Tandang Sora, Quezon City
+          </div>
+          <div class="location-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.57 3.42 2 2 0 0 1 3.54 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            0919 069 6079
+          </div>
+          <div class="hmo-tags" aria-label="Accepted HMO providers">
+            <span class="hmo-tag">Maxicare</span>
+            <span class="hmo-tag">Intellicare</span>
+            <span class="hmo-tag">MedoCard</span>
+            <span class="hmo-tag">PhilHealth</span>
+            <span class="hmo-tag">Caritas</span>
+          </div>
+        </div>
+        <div class="contact-channels" aria-label="Contact channels">
+          <a href="tel:09190696079" class="contact-channel" aria-label="Call us">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.57 3.42 2 2 0 0 1 3.54 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            0919 069 6079
+          </a>
+          <a href="mailto:lueurdevie7@gmail.com" class="contact-channel" aria-label="Email us">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            lueurdevie7@gmail.com
+          </a>
+          <a href="https://www.instagram.com/ldvaestheticclinic" target="_blank" rel="noopener" class="contact-channel" aria-label="Follow us on Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            @ldvaestheticclinic
+          </a>
+        </div>
+      </div>
+      <div class="location-map-wrap">
+        <!-- EDIT: Replace the iframe src with actual Google Maps Embed URL. 
+             Go to maps.google.com > search address > Share > Embed a map > copy src -->
+        <div class="location-map" aria-label="Map showing Lueur de Vie Mindanao Ave branch">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3859.6219976943885!2d121.02992357384319!3d14.67738057519474!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b7006f61d437%3A0x807c7d10963cd84!2sLueur%20de%20Vie%20Aesthetic%20Clinic!5e0!3m2!1sen!2sph!4v1775795431165!5m2!1sen!2sph"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Lueur de Vie Mindanao Ave location on Google Maps"
+            aria-label="Google Maps showing Mindanao Ave clinic location">
+          </iframe>
+        </div>
+        <a href="https://maps.google.com/?q=3C+Mindanao+Ave+Ext+Quezon+City+Metro+Manila" target="_blank" rel="noopener" class="map-open-link" aria-label="Open in Google Maps">
+          Open in Google Maps
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <!-- EDIT: Replace the iframe src with actual Google Maps Embed URL for second branch -->
+        <div class="location-map" aria-label="Map showing Lueur de Vie Visayas Ave branch">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d246886.8508891558!2d120.78569368671876!3d14.791150100000024!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x276d879a263132eb%3A0x2640a9ca610c8891!2sLueur%20de%20Vie%20Aesthetic%20Clinic!5e0!3m2!1sen!2sph!4v1775795245001!5m2!1sen!2sph""
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Lueur de Vie Visayas Ave location on Google Maps"
+            aria-label="Google Maps showing Visayas Ave clinic location">
+          </iframe>
+        </div>
+        <a href="https://maps.google.com/?q=389+Visayas+Ave+Tandang+Sora+Quezon+City" target="_blank" rel="noopener" class="map-open-link" aria-label="Open second location in Google Maps">
+          Open in Google Maps
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BOOKING ─── -->
+<!-- EDIT: Replace form action with your actual form endpoint (Formspree, Netlify, etc.) -->
+<section id="book" class="section booking-section">
+  <div class="section-inner">
+    <div class="section-label">Get Started</div>
+    <h2 class="section-title">Book Your <em>Consultation</em></h2>
+    <div class="booking-grid">
+      <div class="booking-intro reveal">
+        <p class="section-sub">Ready to start your aesthetic journey? Fill in the form and our team will reach out within 24 hours to confirm your appointment.</p>
+        <br>
+        <p style="font-size:0.85rem;color:var(--mid-gray);line-height:1.8;">You can also reach us directly through Instagram DM at <strong>@ldvaestheticclinic</strong> or via our Facebook page <strong>LDV Aesthetic Clinic</strong>.</p>
+      </div>
+      <div class="booking-form-wrap reveal">
+        <form id="bookingForm" novalidate aria-label="Appointment booking form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" required placeholder="Maria" autocomplete="given-name" aria-required="true">
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" required placeholder="Santos" autocomplete="family-name" aria-required="true">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" required placeholder="09XX XXX XXXX" autocomplete="tel" aria-required="true">
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="maria@email.com" autocomplete="email" aria-required="true">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="service">Service Interested In</label>
+              <select id="service" name="service" required aria-required="true">
+                <option value="">Select a service</option>
+                <option>Botox & Fillers</option>
+                <option>Facial Contouring</option>
+                <option>Thread Lift</option>
+                <option>Slimming & Sculpting</option>
+                <option>IV Drip Therapy</option>
+                <option>Laser Skin Rejuvenation</option>
+                <option>Chemical Peels</option>
+                <option>HydraFacial</option>
+                <option>Other / Consultation</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="branch">Preferred Branch</label>
+              <select id="branch" name="branch" required aria-required="true">
+                <option value="">Select branch</option>
+                <option>Mindanao Ave, QC</option>
+                <option>Visayas Ave, QC</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="date">Preferred Date</label>
+            <input type="date" id="date" name="date" required aria-required="true">
+          </div>
+          <div class="form-group">
+            <label for="notes">Additional Notes (optional)</label>
+            <textarea id="notes" name="notes" placeholder="Any skin concerns, medical conditions, or questions for the doctor..."></textarea>
+          </div>
+          <button type="submit" class="form-submit" aria-label="Submit appointment booking">Request Appointment</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo-text footer-logo-text">
+          <span style="font-family:var(--font-display);font-size:1.3rem;font-weight:600;letter-spacing:0.08em;">Lueur de Vie</span>
+          <span style="font-size:0.6rem;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-light);margin-top:2px;">Aesthetic Clinic</span>
+        </div>
+        <p>Where science meets artistry — helping you reveal your most radiant, confident self since 2017.</p>
+        <div class="social-links" aria-label="Social media links">
+          <a href="https://www.instagram.com/ldvaestheticclinic" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@ldvaestheticclinic" target="_blank" rel="noopener" class="social-link" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+          </a>
+          <a href="https://www.facebook.com" target="_blank" rel="noopener" class="social-link" aria-label="Facebook Messenger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Botox & Fillers</a></li>
+          <li><a href="#services">Facial Contouring</a></li>
+          <li><a href="#services">Thread Lift</a></li>
+          <li><a href="#services">Slimming & Sculpting</a></li>
+          <li><a href="#services">IV Drip Therapy</a></li>
+          <li><a href="#services">Laser Rejuvenation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Clinic</h5>
+        <ul>
+          <li><a href="#about">Why Choose Us</a></li>
+          <li><a href="#doctors">Our Doctors</a></li>
+          <li><a href="#location">Locations</a></li>
+          <li><a href="#book">Book Appointment</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:09190696079">0919 069 6079</a></li>
+          <li><a href="mailto:lueurdevie7@gmail.com">lueurdevie7@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/ldvaestheticclinic" target="_blank" rel="noopener">@ldvaestheticclinic</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Lueur de Vie Aesthetic Clinic. All rights reserved.</span>
+      <span>Quezon City, Metro Manila, Philippines</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── MOBILE STICKY CTA ─── -->
+<div class="mobile-sticky-cta" role="complementary" aria-label="Book appointment button">
+  <a href="#book" aria-label="Book your appointment now">Book an Appointment</a>
+</div>
+
+<!-- ─── TOAST ─── -->
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+<script>
+// ─── NAVBAR SCROLL ───
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ─── HAMBURGER / MOBILE MENU ───
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileLinks = mobileMenu.querySelectorAll('a');
+
+hamburger.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.toggle('open');
+  hamburger.classList.toggle('open', isOpen);
+  hamburger.setAttribute('aria-expanded', isOpen);
+  mobileMenu.setAttribute('aria-hidden', !isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+});
+
+mobileLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  });
+});
+
+// ─── SERVICE TABS ───
+const tabBtns = document.querySelectorAll('.tab-btn');
+const tabPanels = document.querySelectorAll('.tab-panel');
+
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+    tabPanels.forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    document.getElementById('tab-' + target).classList.add('active');
+  });
+});
+
+// ─── HOURS HIGHLIGHT ───
+const today = new Date().getDay();
+document.querySelectorAll('#hoursTable1 tr').forEach(row => {
+  if (parseInt(row.dataset.day) === today) row.classList.add('today');
+});
+
+// ─── DATE PICKER MIN DATE ───
+const dateInput = document.getElementById('date');
+if (dateInput) {
+  const now = new Date();
+  const yyyy = now.getFullYear();
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
+  dateInput.min = `${yyyy}-${mm}-${dd}`;
+}
+
+// ─── TOAST ───
+function showToast(msg, type = 'success') {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = 'toast show' + (type === 'error' ? ' error' : '');
+  setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+// ─── BOOKING FORM ───
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const fields = ['firstName', 'lastName', 'phone', 'email', 'service', 'branch', 'date'];
+  let valid = true;
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el.value.trim()) {
+      el.style.borderColor = '#e05252';
+      valid = false;
+    } else {
+      el.style.borderColor = '';
+    }
+  });
+  if (!valid) {
+    showToast('Please fill in all required fields.', 'error');
+    return;
+  }
+  showToast('Thank you! We will confirm your appointment within 24 hours.');
+  this.reset();
+});
+
+// ─── SCROLL REVEAL ───
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
